@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Discover thoughtful handmade gifts and personalized creations at Adhiran Kaivannam." />
+  <title>Adhiran Kaivannam | Gifts Made with Love</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #fbf7f0;
+      --paper: #fffdf9;
+      --ink: #29231f;
+      --muted: #776d65;
+      --wine: #762f3b;
+      --wine-dark: #54202a;
+      --gold: #b58b55;
+      --line: #e9dfd3;
+      --soft: #f3eae0;
+      --shadow: 0 18px 50px rgba(55, 35, 25, .09);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--cream); color: var(--ink); font-family: "DM Sans", sans-serif; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; cursor: pointer; }
+    .announcement { background: var(--wine-dark); color: #fff7ed; text-align: center; padding: 9px 16px; font-size: 11px; letter-spacing: .13em; text-transform: uppercase; }
+    header { position: sticky; top: 0; z-index: 10; background: rgba(255,253,249,.94); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+    .nav { max-width: 1180px; margin: auto; padding: 17px 24px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: flex; align-items: center; gap: 11px; min-width: 210px; }
+    .brand-mark { width: 39px; height: 39px; border: 1px solid var(--gold); color: var(--wine); display: grid; place-items: center; border-radius: 50%; font-family: "Playfair Display", serif; font-size: 19px; }
+    .brand-name { font-family: "Playfair Display", serif; font-size: 19px; line-height: 1.05; }
+    .brand-sub { font-size: 9px; letter-spacing: .19em; color: var(--muted); margin-top: 5px; text-transform: uppercase; }
+    .nav-links { display: flex; gap: 30px; align-items: center; font-size: 13px; color: #544941; }
+    .nav-links a:hover { color: var(--wine); }
+    .cart-btn { border: 1px solid var(--line); background: transparent; padding: 10px 15px; border-radius: 30px; color: var(--wine); font-weight: 700; font-size: 12px; }
+    .cart-count { display: inline-grid; place-items: center; width: 19px; height: 19px; margin-left: 5px; border-radius: 50%; background: var(--wine); color: white; font-size: 10px; }
+    .hero { max-width: 1180px; margin: auto; padding: 54px 24px 70px; display: grid; grid-template-columns: 1fr 1.04fr; align-items: center; gap: 54px; }
+    .eyebrow { color: var(--wine); letter-spacing: .2em; font-size: 10px; font-weight: 700; text-transform: uppercase; }
+    h1,h2,h3,p { margin-top: 0; }
+    h1 { font-family: "Playfair Display", serif; font-size: clamp(42px, 5vw, 68px); line-height: 1.06; letter-spacing: -.035em; font-weight: 600; margin: 19px 0; }
+    h1 em { color: var(--wine); font-weight: 500; }
+    .hero-copy { color: var(--muted); line-height: 1.8; max-width: 460px; font-size: 15px; }
+    .hero-actions { display: flex; gap: 12px; align-items: center; margin-top: 29px; flex-wrap: wrap; }
+    .btn { border: 0; padding: 14px 21px; border-radius: 3px; background: var(--wine); color: white; font-weight: 700; font-size: 12px; letter-spacing: .04em; display: inline-flex; justify-content: center; align-items: center; gap: 9px; }
+    .btn:hover { background: var(--wine-dark); }
+    .btn-outline { border: 1px solid #cbb9a7; color: var(--ink); background: transparent; }
+    .btn-outline:hover { background: var(--soft); }
+    .hero-note { margin-top: 28px; color: var(--muted); font-size: 11px; letter-spacing: .04em; }
+    .hero-image-wrap { position: relative; padding: 0 18px 18px 0; }
+    .hero-image-wrap:after { content: ""; position: absolute; right: 0; bottom: 0; width: 72%; height: 75%; border: 1px solid var(--gold); z-index: 0; }
+    .hero-image { position: relative; z-index: 1; width: 100%; height: 500px; object-fit: cover; display: block; box-shadow: var(--shadow); }
+    .image-tag { position: absolute; z-index: 2; left: -22px; bottom: 42px; background: var(--paper); padding: 15px 19px; box-shadow: var(--shadow); font-family: "Playfair Display", serif; font-size: 17px; }
+    .image-tag small { display: block; font: 10px "DM Sans", sans-serif; color: var(--muted); margin-top: 4px; letter-spacing: .08em; }
+    .trust-strip { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: #f7f0e7; }
+    .trust-inner { max-width: 1180px; margin: auto; padding: 20px 24px; display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; text-align: center; color: #62564d; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+    .trust-inner span:first-letter { color: var(--wine); }
+    section { max-width: 1180px; margin: auto; padding: 82px 24px; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 29px; }
+    h2 { font-family: "Playfair Display", serif; font-size: clamp(31px, 3.5vw, 43px); font-weight: 500; margin: 10px 0 0; }
+    .section-intro { color: var(--muted); max-width: 390px; line-height: 1.7; font-size: 13px; margin-bottom: 2px; }
+    .category-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 17px; }
+    .category { position: relative; overflow: hidden; min-height: 230px; background: var(--soft); }
+    .category img { width: 100%; height: 230px; object-fit: cover; display: block; transition: transform .5s; }
+    .category:hover img { transform: scale(1.05); }
+    .category-label { position: absolute; left: 12px; right: 12px; bottom: 12px; background: rgba(255,253,249,.94); padding: 13px; font-family: "Playfair Display", serif; font-size: 17px; text-align: center; }
+    .products-section { background: var(--paper); max-width: none; }
+    .products-inner { max-width: 1180px; margin: auto; }
+    .product-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 20px; }
+    .product-card { min-width: 0; }
+    .product-image { position: relative; background: var(--soft); overflow: hidden; }
+    .product-image img { display: block; width: 100%; height: 275px; object-fit: cover; transition: transform .45s; }
+    .product-card:hover .product-image img { transform: scale(1.045); }
+    .sample-tag { position: absolute; top: 12px; left: 12px; background: #fffdf0; color: var(--wine); padding: 6px 9px; font-size: 9px; text-transform: uppercase; letter-spacing: .1em; font-weight: 700; }
+    .product-info { padding: 15px 2px; }
+    .product-category { color: var(--gold); text-transform: uppercase; letter-spacing: .14em; font-size: 9px; font-weight: 700; }
+    .product-title { font-family: "Playfair Display", serif; font-size: 18px; margin: 7px 0; }
+    .product-bottom { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .price { font-size: 13px; font-weight: 700; }
+    .add-btn { border: 1px solid #d9c8b7; background: transparent; color: var(--wine); padding: 8px 11px; font-size: 10px; font-weight: 700; }
+    .add-btn:hover { background: var(--wine); color: white; border-color: var(--wine); }
+    .story { display: grid; grid-template-columns: .9fr 1fr; gap: 65px; align-items: center; }
+    .story img { width: 100%; height: 390px; object-fit: cover; }
+    .story-copy p { color: var(--muted); line-height: 1.9; font-size: 14px; }
+    .story-copy .btn { margin-top: 12px; }
+    .custom-box { background: var(--wine-dark); color: #fff9f1; padding: 54px; display: flex; justify-content: space-between; align-items: center; gap: 30px; }
+    .custom-box h2 { color: white; max-width: 530px; }
+    .custom-box p { color: #e8d9d0; line-height: 1.7; max-width: 510px; font-size: 13px; margin: 14px 0 0; }
+    .custom-box .btn { background: #f5e9d9; color: var(--wine-dark); white-space: nowrap; }
+    footer { background: #241e1b; color: #f8eee4; padding: 48px 24px 25px; }
+    .footer-inner { max-width: 1180px; margin: auto; display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 40px; }
+    footer .brand-mark { color: #f0d8b6; }
+    footer .brand-sub, footer p, footer a { color: #c9b9ac; }
+    footer p { font-size: 12px; line-height: 1.8; max-width: 330px; margin-top: 16px; }
+    footer h3 { font-family: "Playfair Display", serif; font-size: 17px; font-weight: 500; }
+    .footer-links { display: grid; gap: 12px; font-size: 12px; }
+    .copyright { max-width: 1180px; margin: 35px auto 0; border-top: 1px solid #493b34; padding-top: 18px; color: #a99789; font-size: 10px; display: flex; justify-content: space-between; gap: 10px; }
+    .demo-banner { position: fixed; z-index: 30; bottom: 14px; left: 50%; transform: translateX(-50%); background: #29231f; color: white; border: 1px solid #79695d; border-radius: 30px; padding: 10px 16px; font-size: 10px; letter-spacing: .04em; box-shadow: var(--shadow); white-space: nowrap; }
+    .cart-panel { position: fixed; z-index: 40; inset: 0 0 0 auto; width: min(410px,100%); background: var(--paper); box-shadow: -15px 0 45px rgba(0,0,0,.15); padding: 25px; transform: translateX(105%); transition: transform .3s; overflow-y: auto; }
+    .cart-panel.open { transform: translateX(0); }
+    .cart-head { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--line); padding-bottom: 17px; }
+    .cart-head h3 { font: 25px "Playfair Display",serif; margin: 0; }
+    .close-cart { background: none; border: 0; font-size: 25px; color: var(--ink); }
+    .cart-items { padding: 20px 0; }
+    .cart-item { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--line); padding: 12px 0; font-size: 12px; }
+    .cart-total { display: flex; justify-content: space-between; font-weight: 700; padding: 15px 0 22px; }
+    .empty { color: var(--muted); font-size: 13px; padding: 25px 0; }
+    .overlay { position: fixed; inset: 0; background: rgba(25,18,15,.35); z-index: 35; display: none; }
+    .overlay.show { display: block; }
+    @media (max-width: 850px) {
+      .nav-links { gap: 15px; }
+      .hero { gap: 30px; padding-top: 40px; }
+      .hero-image { height: 410px; }
+      .category-grid,.product-grid { grid-template-columns: repeat(2,1fr); }
+      .story { gap: 35px; }
+      .custom-box { padding: 38px; }
+    }
+    @media (max-width: 620px) {
+      .announcement { font-size: 9px; }
+      .nav { padding: 13px 17px; flex-wrap: wrap; }
+      .brand { min-width: 0; }
+      .brand-name { font-size: 16px; }
+      .nav-links { order: 3; width: 100%; justify-content: space-between; font-size: 11px; }
+      .cart-btn { padding: 8px 11px; }
+      .hero { grid-template-columns: 1fr; padding: 38px 18px 50px; gap: 32px; }
+      h1 { font-size: 48px; }
+      .hero-image { height: 360px; }
+      .image-tag { left: -5px; bottom: 28px; }
+      .trust-inner { grid-template-columns: 1fr; gap: 12px; font-size: 10px; }
+      section { padding: 60px 18px; }
+      .section-head { display: block; }
+      .section-intro { margin-top: 15px; }
+      .category-grid { gap: 11px; }
+      .category,.category img { min-height: 170px; height: 170px; }
+      .category-label { font-size: 14px; padding: 10px 5px; }
+      .product-grid { gap: 14px 11px; }
+      .product-image img { height: 205px; }
+      .product-title { font-size: 16px; }
+      .product-bottom { align-items: start; flex-direction: column; }
+      .story { grid-template-columns: 1fr; gap: 25px; }
+      .story img { height: 300px; }
+      .custom-box { display: block; padding: 32px 24px; }
+      .custom-box .btn { margin-top: 22px; }
+      .footer-inner { grid-template-columns: 1fr 1fr; gap: 30px 20px; }
+      .footer-inner > div:first-child { grid-column: 1/-1; }
+      .copyright { display: block; line-height: 1.8; }
+      .demo-banner { font-size: 9px; bottom: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="announcement">Handcrafted with care · Thoughtful gifts for every occasion</div>
+  <header>
+    <nav class="nav">
+      <a class="brand" href="#home" aria-label="Adhiran Kaivannam home">
+        <span class="brand-mark">AK</span>
+        <span><span class="brand-name">Adhiran Kaivannam</span><span class="brand-sub">The art of thoughtful gifting</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="#home">Home</a><a href="#categories">Categories</a><a href="#shop">Shop</a><a href="#story">Our Story</a>
+      </div>
+      <button class="cart-btn" id="openCart">Your Bag <span class="cart-count" id="cartCount">0</span></button>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero" id="home">
+      <div>
+        <div class="eyebrow">Made by hand, given from the heart</div>
+        <h1>Little things.<br><em>Lasting memories.</em></h1>
+        <p class="hero-copy">Discover thoughtful handmade gifts, keepsakes and personalized creations — each one made to make a moment feel special.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#shop">EXPLORE THE COLLECTION <span>↗</span></a>
+          <a class="btn btn-outline" href="#story">OUR STORY</a>
+        </div>
+        <div class="hero-note">A little personal touch makes every gift unforgettable.</div>
+      </div>
+      <div class="hero-image-wrap">
+        <img class="hero-image" src="https://images.unsplash.com/photo-1513201099705-a9746e1e201f?auto=format&fit=crop&w=1100&q=85" alt="Beautifully wrapped gift boxes with ribbons">
+        <div class="image-tag">Gifts with meaning<small>THOUGHTFULLY HANDCRAFTED</small></div>
+      </div>
+    </div>
+
+    <div class="trust-strip">
+      <div class="trust-inner"><span>✦ Thoughtfully handcrafted</span><span>✦ Personalised with care</span><span>✦ Made for meaningful moments</span></div>
+    </div>
+
+    <section id="categories">
+      <div class="section-head">
+        <div><div class="eyebrow">Find something special</div><h2>Explore our collections</h2></div>
+        <p class="section-intro">From keepsakes to celebration gifts, find a thoughtful little something for the people who matter.</p>
+      </div>
+      <div class="category-grid">
+        <a class="category" href="#shop"><img src="https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=700&q=80" alt="Gift boxes"><span class="category-label">Gift Hampers</span></a>
+        <a class="category" href="#shop"><img src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=700&q=80" alt="Handmade art and keepsakes"><span class="category-label">Handmade Keepsakes</span></a>
+        <a class="category" href="#shop"><img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=700&q=80" alt="Creative art supplies"><span class="category-label">Creative Gifts</span></a>
+        <a class="category" href="#shop"><img src="https://images.unsplash.com/photo-1512909006721-3d6018887383?auto=format&fit=crop&w=700&q=80" alt="Decorative gift packaging"><span class="category-label">Special Occasions</span></a>
+      </div>
+    </section>
+
+    <div class="products-section" id="shop">
+      <section class="products-inner">
+        <div class="section-head">
+          <div><div class="eyebrow">A few lovely ideas</div><h2>Featured creations</h2></div>
+          <p class="section-intro">A sample collection for this website preview. Final products, images and prices will be added after approval.</p>
+        </div>
+        <div class="product-grid" id="productGrid"></div>
+      </section>
+    </div>
+
+    <section class="story" id="story">
+      <img src="https://images.unsplash.com/photo-1452860606245-08befc0ff44b?auto=format&fit=crop&w=1000&q=85" alt="Creative handmade crafting workspace">
+      <div class="story-copy">
+        <div class="eyebrow">A story in every creation</div>
+        <h2>Made with care.<br>Chosen with love.</h2>
+        <p>At Adhiran Kaivannam, every creation is an opportunity to make someone smile. We celebrate the beauty of handmade work and the personal details that turn a simple gift into a treasured memory.</p>
+        <p><strong>Our promise:</strong> thoughtful designs, careful finishing and a personal touch in every order.</p>
+        <a class="btn" href="#contact">GET IN TOUCH</a>
+      </div>
+    </section>
+
+    <section id="contact" style="padding-top:0">
+      <div class="custom-box">
+        <div>
+          <div class="eyebrow" style="color:#d7b98e">Made just for them</div>
+          <h2>Have a special idea in mind?</h2>
+          <p>Tell us what you are imagining. Personalised names, messages and custom gift ideas can make your next celebration even more memorable.</p>
+        </div>
+        <a class="btn" href="mailto:hello@example.com?subject=Custom%20gift%20enquiry">ENQUIRE ABOUT A CUSTOM GIFT ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <a class="brand" href="#home"><span class="brand-mark">AK</span><span><span class="brand-name">Adhiran Kaivannam</span><span class="brand-sub">The art of thoughtful gifting</span></span></a>
+        <p>Thoughtful handmade gifts and keepsakes, created to celebrate life's little and big moments.</p>
+      </div>
+      <div><h3>Explore</h3><div class="footer-links"><a href="#categories">Categories</a><a href="#shop">Shop collection</a><a href="#story">Our story</a></div></div>
+      <div><h3>Get in touch</h3><div class="footer-links"><a href="#contact">Custom enquiries</a><a href="mailto:hello@example.com">Email us</a><span style="color:#c9b9ac">Tamil Nadu, India</span></div></div>
+    </div>
+    <div class="copyright"><span>© 2026 Adhiran Kaivannam. Demo preview.</span><span>Website concept by GK Labs · BUILD • INNOVATE • GROW</span></div>
+  </footer>
+
+  <div class="overlay" id="overlay"></div>
+  <aside class="cart-panel" id="cartPanel" aria-label="Shopping cart">
+    <div class="cart-head"><h3>Your shopping bag</h3><button class="close-cart" id="closeCart" aria-label="Close cart">×</button></div>
+    <div class="cart-items" id="cartItems"><p class="empty">Your bag is waiting for something lovely.</p></div>
+    <div class="cart-total"><span>Demo total</span><span id="cartTotal">₹0</span></div>
+    <button class="btn" style="width:100%" id="demoCheckout">CONTINUE (DEMO ONLY)</button>
+    <p style="font-size:10px;color:var(--muted);line-height:1.6;margin-top:13px">This preview does not accept real orders or payments.</p>
+  </aside>
+  <div class="demo-banner">DEMO PREVIEW · SAMPLE PRODUCTS · NO REAL ORDERS</div>
+
+  <script>
+    const products = [
+      {name:"The Celebration Hamper",category:"Gift Hampers",price:899,image:"https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=700&q=80"},
+      {name:"Memory Keepsake Box",category:"Handmade Keepsakes",price:649,image:"https://images.unsplash.com/photo-1513201099705-a9746e1e201f?auto=format&fit=crop&w=700&q=80"},
+      {name:"A Little Thank You",category:"Thoughtful Gifts",price:399,image:"https://images.unsplash.com/photo-1512909006721-3d6018887383?auto=format&fit=crop&w=700&q=80"},
+      {name:"The Creative Gift Set",category:"Creative Gifts",price:749,image:"https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=700&q=80"}
+    ];
+    const cart = [];
+    const productGrid = document.getElementById("productGrid");
+    const cartPanel = document.getElementById("cartPanel");
+    const overlay = document.getElementById("overlay");
+    function renderProducts() {
+      productGrid.innerHTML = products.map((p,i)=>`
+        <article class="product-card">
+          <div class="product-image"><img src="${p.image}" alt="${p.name}"><span class="sample-tag">Sample item</span></div>
+          <div class="product-info"><div class="product-category">${p.category}</div><div class="product-title">${p.name}</div>
+            <div class="product-bottom"><span class="price">₹${p.price.toLocaleString("en-IN")}</span><button class="add-btn" onclick="addToCart(${i})">+ ADD TO BAG</button></div>
+          </div>
+        </article>`).join("");
+    }
+    function addToCart(index) { cart.push(products[index]); renderCart(); openCart(); }
+    function renderCart() {
+      document.getElementById("cartCount").textContent = cart.length;
+      document.getElementById("cartItems").innerHTML = cart.length ? cart.map((p,i)=>`<div class="cart-item"><span>${p.name}</span><strong>₹${p.price.toLocaleString("en-IN")}</strong></div>`).join("") : '<p class="empty">Your bag is waiting for something lovely.</p>';
+      document.getElementById("cartTotal").textContent = "₹" + cart.reduce((sum,p)=>sum+p.price,0).toLocaleString("en-IN");
+    }
+    function openCart(){cartPanel.classList.add("open");overlay.classList.add("show");}
+    function closeCart(){cartPanel.classList.remove("open");overlay.classList.remove("show");}
+    document.getElementById("openCart").addEventListener("click",openCart);
+    document.getElementById("closeCart").addEventListener("click",closeCart);
+    overlay.addEventListener("click",closeCart);
+    document.getElementById("demoCheckout").addEventListener("click",()=>alert("This is a demo preview. Real checkout and ordering are not enabled."));
+    renderProducts();
+  </script>
+</body>
+</html>
